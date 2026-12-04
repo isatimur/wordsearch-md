@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "wordsearch-md",
+  "displayName": "Wordsearch MD",
+  "version": "0.1.0",
+  "description": "Turn a word list into a printable word search puzzle, with an answer key. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/wordsearch-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/wordsearch-md/",
+  "repository": "https://github.com/isatimur/wordsearch-md",
+  "license": "MIT",
+  "keywords": ["word-search", "puzzle", "printable", "agent-skill", "claude-code", "claude-skill"]
+}

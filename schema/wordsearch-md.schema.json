@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/wordsearch-md/main/schema/wordsearch-md.schema.json",
+  "title": "Wordsearch MD puzzle",
+  "description": "One word search: a title and a list of words. The engine places every word, fills the gaps and prints the puzzle with an answer key.",
+  "type": "object",
+  "required": ["title", "words"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The headline of the puzzle." },
+    "subtitle": { "type": "string", "maxLength": 80, "description": "A short line above the title, such as a class, a club or an event." },
+    "instructions": { "type": "string", "maxLength": 240, "description": "The how-to line under the title. Defaults to an English sentence built from the directions." },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "description": "The words to hide. Spaces, hyphens and punctuation are dropped in the grid; the list shows each word as written."
+    },
+    "size": { "type": "integer", "minimum": 6, "maximum": 30, "description": "Grid width and height in cells. Leave it out to let the engine pick." },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["across", "down", "diagonal", "backwards"] },
+      "default": ["across", "down", "diagonal"],
+      "description": "Where words may run. Backwards adds the reverse of every other direction you list."
+    },
+    "message": { "type": "string", "maxLength": 80, "description": "A hidden message. Its letters take the first free cells in reading order." },
+    "seed": {
+      "oneOf": [{ "type": "integer" }, { "type": "string", "minLength": 1, "maxLength": 60 }],
+      "description": "Makes the puzzle repeatable. The same words and seed always give the same grid. Change it for a different grid."
+    },
+    "theme": { "enum": ["gazette", "chalk", "pop", "soiree", "terminal"], "default": "gazette" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left and words run right to left."
+    },
+    "accents": {
+      "enum": ["strip", "keep"],
+      "default": "strip",
+      "description": "strip drops accents from Latin and Greek letters in the grid (ñ and ç stay). keep leaves every accent."
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "words": { "type": "string", "maxLength": 160, "description": "The heading over the word list." },
+        "message": { "type": "string", "maxLength": 160, "description": "The heading over the hidden message." },
+        "hint": { "type": "string", "maxLength": 160, "description": "How to read the message. {n} stands for the letter count." },
+        "key": { "type": "string", "maxLength": 160, "description": "The label on the answer key page." }
+      },
+      "description": "The fixed words on the page, for puzzles that are not in English."
+    },
+    "footer": { "type": "string", "maxLength": 120, "description": "One line at the bottom of both pages, such as a name and date line." }
+  }
+}

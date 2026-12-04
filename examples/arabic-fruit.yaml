@@ -1,0 +1,14 @@
+# An Arabic puzzle. Words run right to left, and so does the page.
+title: سوق الفاكهة
+subtitle: كلمات من السوق
+lang: ar
+words: [تفاح, موز, عنب, برتقال, تمر, رمان, مانجو, خوخ, توت, كرز]
+instructions: ابحث عن كل كلمات القائمة. تسير الكلمات من اليمين إلى اليسار ومن الأعلى إلى الأسفل وبشكل قطري.
+labels:
+  words: ابحث عن هذه الكلمات
+  message: الرسالة السرية
+  hint: "اشطب كل كلمة. ثم اقرأ أول {n} من الحروف المتبقية بالترتيب."
+  key: الحل
+message: أحسنت
+theme: soiree
+paper: a4

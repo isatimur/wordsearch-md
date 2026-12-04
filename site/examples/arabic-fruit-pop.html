@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوق الفاكهة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@700;900&amp;family=Noto+Naskh+Arabic:wght@500;700&amp;family=Noto+Sans+Hebrew:wght@500;700&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd7;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.16);overflow-wrap:anywhere}
+.head,.list,.msg,.foot{flex:none;position:relative;z-index:1}
+.zone{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.board{position:relative;flex:none;container-type:inline-size;width:min(100cqw,100cqh);aspect-ratio:1}
+.plane{position:relative;width:100%;height:100%}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);
+  font-size:calc(100cqw / var(--n) * .56);line-height:1;direction:ltr;text-align:center}
+.cells>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wl{list-style:none;column-count:var(--cols);column-gap:1.4em}
+.wl li{break-inside:avoid;display:block}
+.blanks{list-style:none;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:1.1em;row-gap:.4em}
+.blanks li{display:inline-flex;align-items:flex-end;gap:var(--bg,.15em)}
+.blanks span{display:inline-flex;align-items:flex-end;justify-content:center}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-pop{background:#ffd23f;color:#1b1b4b;font-family:"Fredoka","Nunito","Rubik",system-ui,sans-serif;padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*10mm);
+  background-image:radial-gradient(circle at 100% 0,#ff6b9d 0,#ff6b9d calc(var(--k)*30mm),transparent calc(var(--k)*30.2mm)),radial-gradient(circle at 0 100%,#3aa7ff 0,#3aa7ff calc(var(--k)*17mm),transparent calc(var(--k)*17.2mm)),radial-gradient(circle at 96% 92%,#2fc27a 0,#2fc27a calc(var(--k)*13mm),transparent calc(var(--k)*13.2mm)),radial-gradient(circle at 3% 5%,#fff 0,#fff calc(var(--k)*7mm),transparent calc(var(--k)*7.2mm))}
+.theme-pop .head{text-align:center;margin-bottom:calc(var(--k)*5.5mm)}
+.theme-pop .subtitle{display:inline-block;margin-bottom:calc(var(--k)*2.4mm);padding:calc(var(--k)*.9mm) calc(var(--k)*3.4mm);background:#1b1b4b;color:#fff;font-weight:600;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase;border-radius:calc(var(--k)*5mm);transform:rotate(1.2deg)}
+.theme-pop .title{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:calc(var(--k)*2.4mm) calc(var(--k)*6mm) calc(var(--k)*3mm);background:#fff;border:calc(var(--k)*1.2mm) solid #1b1b4b;border-radius:calc(var(--k)*6mm);box-shadow:calc(var(--k)*2mm) calc(var(--k)*2mm) 0 #1b1b4b;
+  font-weight:700;font-size:3.9em;line-height:1;letter-spacing:.005em;transform:rotate(-1.6deg);text-wrap:balance}
+.theme-pop .how{margin:calc(var(--k)*4.4mm) auto 0;max-width:88%;font-weight:600;font-size:1.3em;line-height:1.3}
+.theme-pop .stamp{display:inline-block;margin-top:calc(var(--k)*4mm);padding:calc(var(--k)*.8mm) calc(var(--k)*5mm);background:#ff6b9d;color:#fff;border:calc(var(--k)*1mm) solid #1b1b4b;border-radius:calc(var(--k)*6mm);box-shadow:calc(var(--k)*1.2mm) calc(var(--k)*1.2mm) 0 #1b1b4b;font-weight:700;font-size:1.9em;line-height:1.2;transform:rotate(1.5deg)}
+.theme-pop .board{padding:calc(var(--k)*2.2mm);background:#fff;border:calc(var(--k)*1.2mm) solid #1b1b4b;border-radius:calc(var(--k)*5mm);box-shadow:calc(var(--k)*2.4mm) calc(var(--k)*2.4mm) 0 #1b1b4b}
+.theme-pop .cells{font-family:"Fredoka","Nunito","Rubik",sans-serif;font-weight:600;font-size:calc(100cqw / var(--n) * .62)}
+.theme-pop .cells>:nth-child(5n+1){color:#e0245e}
+.theme-pop .cells>:nth-child(5n+2){color:#1769d6}
+.theme-pop .cells>:nth-child(5n+3){color:#0f8a56}
+.theme-pop .cells>:nth-child(5n+4){color:#d9480f}
+.theme-pop .cells>:nth-child(5n+5){color:#7b2cbf}
+.theme-pop .cells .in{font-weight:700;color:#1b1b4b}
+.theme-pop .cells .m{text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.1em}
+.theme-pop .hl{stroke-width:.08}
+.theme-pop .hl.c0{fill:#ff6b9d88;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c0{background:#ff6b9d}
+.theme-pop .hl.c1{fill:#3aa7ff88;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c1{background:#3aa7ff}
+.theme-pop .hl.c2{fill:#2fc27a88;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c2{background:#2fc27a}
+.theme-pop .hl.c3{fill:#ff8a2b88;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c3{background:#ff8a2b}
+.theme-pop .hl.c4{fill:#8e5cf588;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c4{background:#8e5cf5}
+.theme-pop .hl.c5{fill:#ffd23f88;stroke:#1b1b4b}
+.theme-pop.kind-key .wl li.c5{background:#ffd23f}
+.theme-pop .list{margin-top:calc(var(--k)*6mm)}
+.theme-pop .lh,.theme-pop .mh{display:inline-block;margin-bottom:calc(var(--k)*2.6mm);padding:calc(var(--k)*.7mm) calc(var(--k)*4mm);background:#1b1b4b;color:#fff;font-weight:700;font-size:1.35em;line-height:1.2;border-radius:calc(var(--k)*5mm)}
+.theme-pop .wl{column-gap:calc(var(--k)*2.4mm);font-size:calc(1.28em*var(--ls,1));font-weight:600}
+.theme-pop .wl li{margin-bottom:calc(var(--k)*1.7mm);padding:calc(var(--k)*.8mm) calc(var(--k)*3.2mm);border:calc(var(--k)*.7mm) solid #1b1b4b;border-radius:calc(var(--k)*5mm);color:#1b1b4b;text-transform:uppercase;letter-spacing:.04em;line-height:1.25;text-align:center}
+.theme-pop .wl li:nth-child(5n+1){background:#ff6b9d}
+.theme-pop .wl li:nth-child(5n+2){background:#3aa7ff}
+.theme-pop .wl li:nth-child(5n+3){background:#2fc27a}
+.theme-pop .wl li:nth-child(5n+4){background:#ff8a2b}
+.theme-pop .wl li:nth-child(5n+5){background:#8e5cf5}
+.theme-pop .wl li:nth-child(3n){transform:rotate(-1.2deg)}
+.theme-pop .wl li:nth-child(3n+1){transform:rotate(.9deg)}
+.theme-pop.kind-key .wl li{transform:none}
+.theme-pop .msg{margin-top:calc(var(--k)*3.4mm)}
+.theme-pop .blanks{column-gap:calc(var(--k)*4.5mm);row-gap:calc(var(--k)*2mm);--bg:calc(var(--k)*1.4mm);font-weight:700;font-size:1.3em;color:#1b1b4b;line-height:1}
+.theme-pop .blanks span{width:1.45em;height:1.65em;background:#fff;border:calc(var(--k)*.7mm) solid #1b1b4b;border-radius:calc(var(--k)*1.6mm);box-shadow:calc(var(--k)*.7mm) calc(var(--k)*.7mm) 0 #1b1b4b;align-items:center}
+.theme-pop .hint{margin-top:calc(var(--k)*2.4mm);font-weight:600;font-size:1.1em;line-height:1.25}
+.theme-pop .foot{margin-top:calc(var(--k)*3.4mm);text-align:center;font-weight:600;font-size:1.15em}
+
+
+html[dir=rtl] .sheet :is(.subtitle,.title,.how,.stamp,.cells,.lh,.mh,.wl,.hint,.foot,.blanks),html[dir=rtl] .sheet :is(.wl,.blanks) *{font-family:"Noto Naskh Arabic","Noto Sans Hebrew","Geeza Pro","Arial Hebrew",Arial,sans-serif;letter-spacing:0;text-transform:none;font-style:normal;font-variant:normal;word-spacing:0}
+html[dir=rtl] .sheet .title{line-height:1.25}
+</style>
+</head>
+<body>
+<section class="sheet theme-pop kind-puzzle" data-n="12" aria-label="سوق الفاكهة" style="--w:210mm;--h:297mm;--k:1.0000;--n:12;--c:3">
+<header class="head"><p class="subtitle" dir="auto">كلمات من السوق</p><h1 class="title" dir="auto">سوق الفاكهة</h1><p class="how" dir="auto">ابحث عن كل كلمات القائمة. تسير الكلمات من اليمين إلى اليسار ومن الأعلى إلى الأسفل وبشكل قطري.</p></header>
+<div class="zone"><div class="board"><div class="plane"><div class="cells" role="img" aria-label="سوق الفاكهة: 12 by 12 letter grid"><span>ا</span><span>م</span><span>ج</span><span>ج</span><span>ا</span><span>ق</span><span>م</span><span>ت</span><span>ن</span><span>س</span><span>ح</span><span>أ</span><span>و</span><span>ل</span><span>ق</span><span>ح</span><span>ا</span><span>ف</span><span>ت</span><span>ع</span><span>ن</span><span>ا</span><span>ج</span><span>ح</span><span>أ</span><span>ج</span><span>ا</span><span>خ</span><span>ص</span><span>ح</span><span>ت</span><span>و</span><span>ت</span><span>خ</span><span>خ</span><span>م</span><span>ج</span><span>ظ</span><span>ن</span><span>ق</span><span>س</span><span>م</span><span>خ</span><span>ا</span><span>و</span><span>ش</span><span>ث</span><span>ث</span><span>ز</span><span>م</span><span>ك</span><span>ا</span><span>ت</span><span>غ</span><span>س</span><span>و</span><span>ر</span><span>ر</span><span>ا</span><span>ع</span><span>ي</span><span>خ</span><span>ف</span><span>ف</span><span>م</span><span>ر</span><span>ز</span><span>خ</span><span>خ</span><span>ش</span><span>ج</span><span>ا</span><span>م</span><span>ل</span><span>د</span><span>ا</span><span>ف</span><span>ز</span><span>ب</span><span>ن</span><span>ر</span><span>ر</span><span>ا</span><span>ظ</span><span>و</span><span>و</span><span>ظ</span><span>ث</span><span>ع</span><span>ر</span><span>ر</span><span>ن</span><span>ت</span><span>م</span><span>ل</span><span>س</span><span>ز</span><span>ر</span><span>ف</span><span>غ</span><span>ط</span><span>ن</span><span>ك</span><span>ك</span><span>ا</span><span>غ</span><span>ت</span><span>د</span><span>ت</span><span>ث</span><span>ب</span><span>أ</span><span>ذ</span><span>ت</span><span>خ</span><span>ي</span><span>ظ</span><span>م</span><span>ر</span><span>ف</span><span>ج</span><span>ت</span><span>ب</span><span>ب</span><span>ن</span><span>ع</span><span>ف</span><span>ج</span><span>ص</span><span>أ</span><span>ر</span><span>ز</span><span>ا</span><span>ف</span><span>خ</span><span>ش</span><span>ذ</span><span>ر</span><span>خ</span><span>ش</span><span>ث</span><span>ض</span><span>ا</span><span>ل</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">ابحث عن هذه الكلمات</h2><ul class="wl" style="--cols:3"><li dir="auto"><span class="w">تفاح</span></li><li dir="auto"><span class="w">موز</span></li><li dir="auto"><span class="w">عنب</span></li><li dir="auto"><span class="w">برتقال</span></li><li dir="auto"><span class="w">تمر</span></li><li dir="auto"><span class="w">رمان</span></li><li dir="auto"><span class="w">مانجو</span></li><li dir="auto"><span class="w">خوخ</span></li><li dir="auto"><span class="w">توت</span></li><li dir="auto"><span class="w">كرز</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">الرسالة السرية</h2><ol class="blanks" aria-label="الرسالة السرية"><li><span></span><span></span><span></span><span></span><span></span></li></ol><p class="hint" dir="auto">اشطب كل كلمة. ثم اقرأ أول 5 من الحروف المتبقية بالترتيب.</p></section>
+
+</section>
+<section class="sheet theme-pop kind-key" data-n="12" aria-label="الحل" style="--w:210mm;--h:297mm;--k:1.0000;--n:12;--c:3">
+<header class="head"><p class="subtitle" dir="auto">كلمات من السوق</p><h1 class="title" dir="auto">سوق الفاكهة</h1><p class="stamp" dir="auto">الحل</p></header>
+<div class="zone"><div class="board"><div class="plane"><svg class="marks" viewBox="0 0 12 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="hl c0" x="-0.46" y="-0.42" width="3.92" height="0.84" rx="0.42" transform="translate(6.5 1.5) rotate(180)"/><rect class="hl c1" x="-0.46" y="-0.42" width="2.92" height="0.84" rx="0.42" transform="translate(0.5 6.5) rotate(90)"/><rect class="hl c2" x="-0.46" y="-0.42" width="2.92" height="0.84" rx="0.42" transform="translate(5.5 10.5) rotate(180)"/><rect class="hl c3" x="-0.46" y="-0.42" width="7.991" height="0.84" rx="0.42" transform="translate(6.5 6.5) rotate(-135)"/><rect class="hl c4" x="-0.46" y="-0.42" width="3.748" height="0.84" rx="0.42" transform="translate(10.5 8.5) rotate(-135)"/><rect class="hl c5" x="-0.46" y="-0.42" width="5.163" height="0.84" rx="0.42" transform="translate(10.5 10.5) rotate(-135)"/><rect class="hl c0" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(4.5 5.5) rotate(-135)"/><rect class="hl c1" x="-0.46" y="-0.42" width="3.748" height="0.84" rx="0.42" transform="translate(8.5 5.5) rotate(-135)"/><rect class="hl c2" x="-0.46" y="-0.42" width="2.92" height="0.84" rx="0.42" transform="translate(8.5 2.5) rotate(180)"/><rect class="hl c3" x="-0.46" y="-0.42" width="3.748" height="0.84" rx="0.42" transform="translate(7.5 8.5) rotate(-135)"/></svg><div class="cells" role="img" aria-label="سوق الفاكهة: 12 by 12 letter grid"><span>ا</span><span>م</span><span>ج</span><span>ج</span><span>ا</span><span>ق</span><span>م</span><span class="m">ت</span><span class="m">ن</span><span class="m">س</span><span class="m">ح</span><span class="m">أ</span><span class="in c0">و</span><span class="in c3">ل</span><span>ق</span><span class="in c0">ح</span><span class="in c0">ا</span><span class="in c0">ف</span><span class="in c0">ت</span><span>ع</span><span>ن</span><span>ا</span><span>ج</span><span>ح</span><span>أ</span><span class="in c0">ج</span><span class="in c3">ا</span><span>خ</span><span>ص</span><span>ح</span><span class="in c2">ت</span><span class="in c2">و</span><span class="in c2">ت</span><span>خ</span><span>خ</span><span>م</span><span>ج</span><span>ظ</span><span class="in c0">ن</span><span class="in c3">ق</span><span>س</span><span>م</span><span class="in c1">خ</span><span>ا</span><span>و</span><span>ش</span><span>ث</span><span>ث</span><span>ز</span><span>م</span><span>ك</span><span class="in c0">ا</span><span class="in c3">ت</span><span>غ</span><span>س</span><span class="in c1">و</span><span>ر</span><span>ر</span><span>ا</span><span>ع</span><span>ي</span><span>خ</span><span>ف</span><span>ف</span><span class="in c0">م</span><span class="in c3">ر</span><span>ز</span><span>خ</span><span class="in c1">خ</span><span>ش</span><span>ج</span><span>ا</span><span class="in c1">م</span><span>ل</span><span>د</span><span>ا</span><span>ف</span><span class="in c3">ز</span><span class="in c3">ب</span><span>ن</span><span class="in c4">ر</span><span>ر</span><span>ا</span><span>ظ</span><span class="in c1">و</span><span>و</span><span>ظ</span><span>ث</span><span>ع</span><span>ر</span><span class="in c3">ر</span><span class="in c5">ن</span><span>ت</span><span class="in c4">م</span><span>ل</span><span>س</span><span class="in c1">ز</span><span>ر</span><span>ف</span><span>غ</span><span>ط</span><span>ن</span><span>ك</span><span class="in c3">ك</span><span class="in c5">ا</span><span>غ</span><span class="in c4">ت</span><span>د</span><span>ت</span><span>ث</span><span>ب</span><span>أ</span><span>ذ</span><span>ت</span><span>خ</span><span>ي</span><span>ظ</span><span class="in c5">م</span><span>ر</span><span>ف</span><span>ج</span><span>ت</span><span>ب</span><span class="in c2">ب</span><span class="in c2">ن</span><span class="in c2">ع</span><span>ف</span><span>ج</span><span>ص</span><span>أ</span><span class="in c5">ر</span><span>ز</span><span>ا</span><span>ف</span><span>خ</span><span>ش</span><span>ذ</span><span>ر</span><span>خ</span><span>ش</span><span>ث</span><span>ض</span><span>ا</span><span>ل</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">ابحث عن هذه الكلمات</h2><ul class="wl" style="--cols:3"><li class="c0" dir="auto"><span class="w">تفاح</span></li><li class="c1" dir="auto"><span class="w">موز</span></li><li class="c2" dir="auto"><span class="w">عنب</span></li><li class="c3" dir="auto"><span class="w">برتقال</span></li><li class="c4" dir="auto"><span class="w">تمر</span></li><li class="c5" dir="auto"><span class="w">رمان</span></li><li class="c0" dir="auto"><span class="w">مانجو</span></li><li class="c1" dir="auto"><span class="w">خوخ</span></li><li class="c2" dir="auto"><span class="w">توت</span></li><li class="c3" dir="auto"><span class="w">كرز</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">الرسالة السرية</h2><ol class="blanks" aria-label="الرسالة السرية"><li><span>أ</span><span>ح</span><span>س</span><span>ن</span><span>ت</span></li></ol></section>
+
+</section>
+<script>(function(){var MIN=4.5;function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var ls=1;s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

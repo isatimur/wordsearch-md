@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hollyhock Garden Club Puzzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Cormorant+SC:wght@500;600&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd7;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.16);overflow-wrap:anywhere}
+.head,.list,.msg,.foot{flex:none;position:relative;z-index:1}
+.zone{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.board{position:relative;flex:none;container-type:inline-size;width:min(100cqw,100cqh);aspect-ratio:1}
+.plane{position:relative;width:100%;height:100%}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);
+  font-size:calc(100cqw / var(--n) * .56);line-height:1;direction:ltr;text-align:center}
+.cells>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wl{list-style:none;column-count:var(--cols);column-gap:1.4em}
+.wl li{break-inside:avoid;display:block}
+.blanks{list-style:none;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:1.1em;row-gap:.4em}
+.blanks li{display:inline-flex;align-items:flex-end;gap:var(--bg,.15em)}
+.blanks span{display:inline-flex;align-items:flex-end;justify-content:center}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-soiree{background:#fdf9f7;color:#3d2340;font-family:"Cormorant Garamond","EB Garamond","Iowan Old Style",Georgia,serif;padding:calc(var(--k)*17mm) calc(var(--k)*18mm) calc(var(--k)*15mm);
+  background-image:radial-gradient(ellipse at 50% 0,#f9e6e8 0,transparent 55%),radial-gradient(ellipse at 50% 100%,#e8f0e6 0,transparent 50%)}
+.theme-soiree::before{content:"";position:absolute;inset:calc(var(--k)*7mm);border:calc(var(--k)*.45mm) solid #b27a6e;pointer-events:none;z-index:2}
+.theme-soiree::after{content:"";position:absolute;inset:calc(var(--k)*9.2mm);border:calc(var(--k)*.2mm) solid #d9b9ad;pointer-events:none;z-index:2}
+.theme-soiree .head{text-align:center;margin-bottom:calc(var(--k)*5mm)}
+.theme-soiree .subtitle{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:600;font-size:1.35em;letter-spacing:.32em;color:#b27a6e;text-transform:lowercase;font-variant:small-caps;margin-bottom:calc(var(--k)*1.6mm)}
+.theme-soiree .title{font-style:italic;font-weight:500;font-size:4.5em;line-height:1;letter-spacing:-.004em;text-wrap:balance}
+.theme-soiree .head::after{content:"";display:block;width:calc(var(--k)*46mm);height:calc(var(--k)*2.4mm);margin:calc(var(--k)*3.4mm) auto 0;
+  background:linear-gradient(#b27a6e,#b27a6e) left center/calc(var(--k)*17mm) calc(var(--k)*.25mm) no-repeat,linear-gradient(#b27a6e,#b27a6e) right center/calc(var(--k)*17mm) calc(var(--k)*.25mm) no-repeat,
+  radial-gradient(circle at 50% 50%,#b27a6e 0,#b27a6e calc(var(--k)*.9mm),transparent calc(var(--k)*1mm))}
+.theme-soiree .how{margin-top:calc(var(--k)*3mm);font-style:italic;font-weight:500;font-size:1.4em;line-height:1.3}
+.theme-soiree .stamp{margin-top:calc(var(--k)*3mm);font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:600;font-size:1.7em;letter-spacing:.34em;color:#b27a6e;font-variant:small-caps}
+.theme-soiree .board{padding:calc(var(--k)*2.6mm);border:calc(var(--k)*.35mm) solid #b27a6e;outline:calc(var(--k)*.2mm) solid #d9b9ad;outline-offset:calc(var(--k)*1.2mm);background:rgba(255,255,255,.6)}
+.theme-soiree .cells{font-weight:600;font-size:calc(100cqw / var(--n) * .64);letter-spacing:.02em}
+.theme-soiree .cells .in{font-weight:700}
+.theme-soiree .cells .m{color:#b04a6a;font-style:italic}
+.theme-soiree .hl{stroke-width:.05}
+.theme-soiree .hl.c0{fill:#f3c6d0cc;stroke:#c06a86}
+.theme-soiree .hl.c1{fill:#cfe3d1cc;stroke:#6f9a78}
+.theme-soiree .hl.c2{fill:#e1d3f0cc;stroke:#8e6bb0}
+.theme-soiree .hl.c3{fill:#f4dfa8cc;stroke:#b8923a}
+.theme-soiree .hl.c4{fill:#c9e4eecc;stroke:#5b95ab}
+.theme-soiree .hl.c5{fill:#f7cdb3cc;stroke:#c98458}
+.theme-soiree .list{margin-top:calc(var(--k)*6mm);text-align:center}
+.theme-soiree .lh,.theme-soiree .mh{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:600;font-size:1.45em;letter-spacing:.3em;color:#b27a6e;font-variant:small-caps;margin-bottom:calc(var(--k)*2mm)}
+.theme-soiree .wl{column-gap:calc(var(--k)*3mm);font-size:calc(1.5em*var(--ls,1));font-weight:600;text-align:center}
+.theme-soiree .wl li{padding:calc(var(--k)*.9mm) 0;font-style:italic;letter-spacing:.03em;line-height:1.15}
+.theme-soiree .wl li::before{content:"";display:inline-block;width:.32em;height:.32em;margin-inline-end:.55em;background:#b27a6e;transform:rotate(45deg);vertical-align:.14em}
+.theme-soiree .msg{margin-top:calc(var(--k)*3.6mm);text-align:center}
+.theme-soiree .blanks{justify-content:center;column-gap:calc(var(--k)*5mm);--bg:calc(var(--k)*1.2mm);font-weight:600;font-size:1.65em;font-style:italic;color:#b04a6a;line-height:1}
+.theme-soiree .blanks span{width:1.1em;height:1.5em;border-bottom:calc(var(--k)*.35mm) solid #b27a6e}
+.theme-soiree .hint{margin-top:calc(var(--k)*1.6mm);font-style:italic;font-size:1.2em;line-height:1.25}
+.theme-soiree .foot{margin-top:calc(var(--k)*3.6mm);text-align:center;font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:600;font-size:1.15em;letter-spacing:.2em;color:#b27a6e}
+
+
+</style>
+</head>
+<body>
+<section class="sheet theme-soiree kind-puzzle" data-n="13" aria-label="The Hollyhock Garden Club Puzzle" style="--w:210mm;--h:297mm;--k:1.0000;--n:13;--c:3">
+<header class="head"><p class="subtitle" dir="auto">Spring newsletter</p><h1 class="title" dir="auto">The Hollyhock Garden Club Puzzle</h1><p class="how" dir="auto">Find every word in the list. Words run across, down and diagonally, and some run backwards.</p></header>
+<div class="zone"><div class="board"><div class="plane"><div class="cells" role="img" aria-label="The Hollyhock Garden Club Puzzle: 13 by 13 letter grid"><span>S</span><span>E</span><span>H</span><span>C</span><span>L</span><span>U</span><span>M</span><span>E</span><span>Y</span><span>G</span><span>O</span><span>U</span><span>I</span><span>N</span><span>M</span><span>A</span><span>Y</span><span>E</span><span>P</span><span>P</span><span>T</span><span>N</span><span>X</span><span>S</span><span>S</span><span>S</span><span>W</span><span>E</span><span>P</span><span>O</span><span>I</span><span>E</span><span>R</span><span>I</span><span>A</span><span>S</span><span>O</span><span>D</span><span>D</span><span>T</span><span>U</span><span>L</span><span>I</span><span>P</span><span>E</span><span>L</span><span>U</span><span>B</span><span>R</span><span>U</span><span>P</span><span>I</span><span>Y</span><span>Q</span><span>E</span><span>A</span><span>L</span><span>D</span><span>R</span><span>D</span><span>E</span><span>N</span><span>R</span><span>C</span><span>G</span><span>R</span><span>E</span><span>E</span><span>L</span><span>E</span><span>P</span><span>F</span><span>D</span><span>G</span><span>U</span><span>A</span><span>O</span><span>A</span><span>A</span><span>L</span><span>I</span><span>E</span><span>Q</span><span>S</span><span>N</span><span>M</span><span>N</span><span>X</span><span>K</span><span>M</span><span>A</span><span>M</span><span>S</span><span>S</span><span>C</span><span>X</span><span>E</span><span>T</span><span>I</span><span>H</span><span>W</span><span>O</span><span>P</span><span>P</span><span>E</span><span>G</span><span>C</span><span>I</span><span>V</span><span>F</span><span>N</span><span>R</span><span>P</span><span>O</span><span>Y</span><span>O</span><span>M</span><span>S</span><span>O</span><span>F</span><span>A</span><span>S</span><span>G</span><span>T</span><span>O</span><span>O</span><span>E</span><span>S</span><span>S</span><span>X</span><span>O</span><span>S</span><span>L</span><span>O</span><span>D</span><span>U</span><span>S</span><span>I</span><span>E</span><span>W</span><span>O</span><span>T</span><span>R</span><span>R</span><span>G</span><span>D</span><span>A</span><span>F</span><span>F</span><span>O</span><span>D</span><span>I</span><span>L</span><span>E</span><span>N</span><span>A</span><span>L</span><span>T</span><span>L</span><span>E</span><span>Y</span><span>H</span><span>T</span><span>N</span><span>U</span><span>D</span><span>R</span><span>L</span><span>Y</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">Find these words</h2><ul class="wl" style="--cols:3"><li dir="auto"><span class="w">tulip</span></li><li dir="auto"><span class="w">daffodil</span></li><li dir="auto"><span class="w">compost</span></li><li dir="auto"><span class="w">trowel</span></li><li dir="auto"><span class="w">seedling</span></li><li dir="auto"><span class="w">mulch</span></li><li dir="auto"><span class="w">pruning</span></li><li dir="auto"><span class="w">hosta</span></li><li dir="auto"><span class="w">lavender</span></li><li dir="auto"><span class="w">peony</span></li><li dir="auto"><span class="w">rosemary</span></li><li dir="auto"><span class="w">trellis</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">Hidden message</h2><ol class="blanks" aria-label="Hidden message"><li><span></span><span></span><span></span></li><li><span></span><span></span><span></span></li><li><span></span><span></span></li><li><span></span><span></span><span></span></li></ol><p class="hint" dir="auto">Cross out every word. Then read the first 11 unused letters, in order, to spell the message.</p></section>
+<footer class="foot" dir="auto">Hollyhock Garden Club · we meet on the first Tuesday</footer>
+</section>
+<section class="sheet theme-soiree kind-key" data-n="13" aria-label="Answer key" style="--w:210mm;--h:297mm;--k:1.0000;--n:13;--c:3">
+<header class="head"><p class="subtitle" dir="auto">Spring newsletter</p><h1 class="title" dir="auto">The Hollyhock Garden Club Puzzle</h1><p class="stamp" dir="auto">Answer key</p></header>
+<div class="zone"><div class="board"><div class="plane"><svg class="marks" viewBox="0 0 13 13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="hl c0" x="-0.46" y="-0.42" width="4.92" height="0.84" rx="0.42" transform="translate(0.5 3.5) rotate(0)"/><rect class="hl c1" x="-0.46" y="-0.42" width="7.92" height="0.84" rx="0.42" transform="translate(2.5 11.5) rotate(0)"/><rect class="hl c2" x="-0.46" y="-0.42" width="6.92" height="0.84" rx="0.42" transform="translate(11.5 4.5) rotate(90)"/><rect class="hl c3" x="-0.46" y="-0.42" width="7.991" height="0.84" rx="0.42" transform="translate(6.5 7.5) rotate(45)"/><rect class="hl c4" x="-0.46" y="-0.42" width="10.819" height="0.84" rx="0.42" transform="translate(2.5 7.5) rotate(-45)"/><rect class="hl c5" x="-0.46" y="-0.42" width="4.92" height="0.84" rx="0.42" transform="translate(6.5 0.5) rotate(-180)"/><rect class="hl c0" x="-0.46" y="-0.42" width="9.405" height="0.84" rx="0.42" transform="translate(11.5 3.5) rotate(135)"/><rect class="hl c1" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(8.5 7.5) rotate(45)"/><rect class="hl c2" x="-0.46" y="-0.42" width="10.819" height="0.84" rx="0.42" transform="translate(2.5 10.5) rotate(-45)"/><rect class="hl c3" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(8.5 8.5) rotate(45)"/><rect class="hl c4" x="-0.46" y="-0.42" width="7.92" height="0.84" rx="0.42" transform="translate(0.5 11.5) rotate(-90)"/><rect class="hl c5" x="-0.46" y="-0.42" width="9.405" height="0.84" rx="0.42" transform="translate(7.5 1.5) rotate(135)"/></svg><div class="cells" role="img" aria-label="The Hollyhock Garden Club Puzzle: 13 by 13 letter grid"><span class="m">S</span><span class="m">E</span><span class="in c5">H</span><span class="in c5">C</span><span class="in c5">L</span><span class="in c5">U</span><span class="in c5">M</span><span class="m">E</span><span class="m">Y</span><span class="in c4">G</span><span class="m">O</span><span class="m">U</span><span class="m">I</span><span class="m">N</span><span class="m">M</span><span class="m">A</span><span class="m">Y</span><span>E</span><span>P</span><span>P</span><span class="in c5">T</span><span class="in c4">N</span><span>X</span><span>S</span><span>S</span><span>S</span><span>W</span><span>E</span><span>P</span><span>O</span><span>I</span><span>E</span><span class="in c5">R</span><span class="in c4">I</span><span>A</span><span>S</span><span>O</span><span>D</span><span>D</span><span class="in c0">T</span><span class="in c0">U</span><span class="in c0">L</span><span class="in c0">I</span><span class="in c0">P</span><span class="in c5">E</span><span class="in c4">L</span><span>U</span><span>B</span><span class="in c2">R</span><span>U</span><span class="in c0">P</span><span>I</span><span class="in c4">Y</span><span>Q</span><span>E</span><span>A</span><span class="in c5">L</span><span class="in c4">D</span><span>R</span><span>D</span><span class="in c2">E</span><span>N</span><span class="in c0">R</span><span class="in c2">C</span><span>G</span><span class="in c4">R</span><span>E</span><span>E</span><span class="in c5">L</span><span class="in c4">E</span><span>P</span><span>F</span><span class="in c2">D</span><span>G</span><span class="in c0">U</span><span>A</span><span class="in c2">O</span><span>A</span><span class="in c4">A</span><span>L</span><span class="in c5">I</span><span class="in c4">E</span><span>Q</span><span>S</span><span class="in c2">N</span><span>M</span><span class="in c0">N</span><span>X</span><span>K</span><span class="in c2">M</span><span>A</span><span class="in c4">M</span><span class="in c5">S</span><span class="in c4">S</span><span>C</span><span>X</span><span class="in c2">E</span><span class="in c3">T</span><span class="in c0">I</span><span class="in c1">H</span><span>W</span><span>O</span><span class="in c2">P</span><span>P</span><span class="in c4">E</span><span>G</span><span>C</span><span>I</span><span class="in c2">V</span><span>F</span><span class="in c0">N</span><span class="in c3">R</span><span class="in c3">P</span><span class="in c1">O</span><span>Y</span><span class="in c2">O</span><span>M</span><span class="in c4">S</span><span>O</span><span>F</span><span class="in c2">A</span><span>S</span><span class="in c0">G</span><span>T</span><span>O</span><span class="in c3">O</span><span class="in c3">E</span><span class="in c1">S</span><span class="in c2">S</span><span>X</span><span class="in c4">O</span><span>S</span><span class="in c2">L</span><span>O</span><span>D</span><span>U</span><span>S</span><span>I</span><span>E</span><span class="in c3">W</span><span class="in c3">O</span><span class="in c2">T</span><span>R</span><span class="in c4">R</span><span>G</span><span class="in c1">D</span><span class="in c1">A</span><span class="in c1">F</span><span class="in c1">F</span><span class="in c1">O</span><span class="in c1">D</span><span class="in c1">I</span><span class="in c1">L</span><span class="in c3">E</span><span class="in c3">N</span><span class="in c1">A</span><span>L</span><span>T</span><span>L</span><span>E</span><span>Y</span><span>H</span><span>T</span><span>N</span><span>U</span><span>D</span><span>R</span><span class="in c3">L</span><span class="in c3">Y</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">Find these words</h2><ul class="wl" style="--cols:3"><li class="c0" dir="auto"><span class="w">tulip</span></li><li class="c1" dir="auto"><span class="w">daffodil</span></li><li class="c2" dir="auto"><span class="w">compost</span></li><li class="c3" dir="auto"><span class="w">trowel</span></li><li class="c4" dir="auto"><span class="w">seedling</span></li><li class="c5" dir="auto"><span class="w">mulch</span></li><li class="c0" dir="auto"><span class="w">pruning</span></li><li class="c1" dir="auto"><span class="w">hosta</span></li><li class="c2" dir="auto"><span class="w">lavender</span></li><li class="c3" dir="auto"><span class="w">peony</span></li><li class="c4" dir="auto"><span class="w">rosemary</span></li><li class="c5" dir="auto"><span class="w">trellis</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">Hidden message</h2><ol class="blanks" aria-label="Hidden message"><li><span>S</span><span>E</span><span>E</span></li><li><span>Y</span><span>O</span><span>U</span></li><li><span>I</span><span>N</span></li><li><span>M</span><span>A</span><span>Y</span></li></ol></section>
+<footer class="foot" dir="auto">Hollyhock Garden Club · we meet on the first Tuesday</footer>
+</section>
+<script>(function(){var MIN=4.5;function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var ls=1;s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

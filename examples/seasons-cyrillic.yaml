@@ -1,0 +1,14 @@
+# A Russian vocabulary puzzle. Cyrillic words, Cyrillic fill letters.
+title: Времена года
+subtitle: Словарная работа · 3 класс
+lang: ru
+words: [весна, лето, осень, зима, снег, дождь, солнце, ветер, туман, радуга, гроза, мороз]
+instructions: Найди в таблице все слова из списка. Они идут вправо, вниз и по диагонали.
+labels:
+  words: Найди слова
+  message: Тайное сообщение
+  hint: "Вычеркни все слова. Потом прочитай первые {n} лишних букв по порядку."
+  key: Ответы
+message: Хорошая работа
+theme: chalk
+paper: letter

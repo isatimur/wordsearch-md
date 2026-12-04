@@ -1,0 +1,28 @@
+# The names of the Greek letters, in Greek. Accents are dropped, and the fill letters are Greek too.
+title: Τα γράμματα του αλφαβήτου
+subtitle: Ονόματα γραμμάτων
+lang: el
+words:
+  - άλφα
+  - βήτα
+  - γάμμα
+  - δέλτα
+  - έψιλον
+  - ζήτα
+  - θήτα
+  - ιώτα
+  - κάππα
+  - λάμδα
+  - σίγμα
+  - ωμέγα
+  - ταυ
+  - φι
+instructions: Βρες όλες τις λέξεις της λίστας. Κρύβονται οριζόντια, κάθετα και διαγώνια.
+labels:
+  words: Βρες αυτές τις λέξεις
+  message: Κρυφό μήνυμα
+  hint: "Σημάδεψε κάθε λέξη. Μετά διάβασε τα πρώτα {n} γράμματα που περίσσεψαν, με τη σειρά."
+  key: Λύσεις
+message: Μπράβο
+theme: terminal
+paper: a4

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="el" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Τα γράμματα του αλφαβήτου</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;family=Neucha&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd7;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.16);overflow-wrap:anywhere}
+.head,.list,.msg,.foot{flex:none;position:relative;z-index:1}
+.zone{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.board{position:relative;flex:none;container-type:inline-size;width:min(100cqw,100cqh);aspect-ratio:1}
+.plane{position:relative;width:100%;height:100%}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);
+  font-size:calc(100cqw / var(--n) * .56);line-height:1;direction:ltr;text-align:center}
+.cells>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wl{list-style:none;column-count:var(--cols);column-gap:1.4em}
+.wl li{break-inside:avoid;display:block}
+.blanks{list-style:none;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:1.1em;row-gap:.4em}
+.blanks li{display:inline-flex;align-items:flex-end;gap:var(--bg,.15em)}
+.blanks span{display:inline-flex;align-items:flex-end;justify-content:center}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-chalk{background:#fcfcfa;color:#1f3a32;font-family:"Patrick Hand","Neucha","Caveat","Segoe Print",system-ui,sans-serif;padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*10mm)}
+.theme-chalk .head{margin-bottom:calc(var(--k)*5mm);padding:calc(var(--k)*4.5mm) calc(var(--k)*6mm) calc(var(--k)*5mm);text-align:center;color:#f4f2e8;background-color:#25443b;
+  background-image:radial-gradient(ellipse at 18% 28%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 84% 74%,rgba(255,255,255,.06),transparent 50%);
+  border:calc(var(--k)*2.8mm) solid #b6844c;border-radius:calc(var(--k)*1.4mm);box-shadow:inset 0 0 calc(var(--k)*7mm) rgba(0,0,0,.4),0 calc(var(--k)*.9mm) 0 #7f5830}
+.theme-chalk .subtitle{font-family:"Patrick Hand","Neucha",sans-serif;font-size:1.25em;letter-spacing:.16em;text-transform:uppercase;color:#9fd8e8;margin-bottom:calc(var(--k)*.8mm)}
+.theme-chalk .title{font-family:"Caveat","Neucha","Patrick Hand",cursive;font-weight:700;font-size:4.2em;line-height:.98;letter-spacing:.005em;transform:rotate(-.7deg)}
+.theme-chalk .how{margin-top:calc(var(--k)*2.2mm);font-size:1.3em;line-height:1.3;color:#ffe9a3}
+.theme-chalk .stamp{display:inline-block;margin-top:calc(var(--k)*2.2mm);padding:calc(var(--k)*.6mm) calc(var(--k)*3.4mm);font-family:"Caveat","Neucha",cursive;font-weight:700;font-size:2em;line-height:1.2;color:#ffd166;border:calc(var(--k)*.55mm) solid #ffd166;border-radius:calc(var(--k)*5mm);transform:rotate(-2deg)}
+.theme-chalk .board{padding:calc(var(--k)*2.6mm);background-color:#25443b;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.08),transparent 60%),radial-gradient(ellipse at 80% 85%,rgba(255,255,255,.05),transparent 55%);
+  border:calc(var(--k)*3.2mm) solid #b6844c;border-radius:calc(var(--k)*1.4mm);box-shadow:inset 0 0 calc(var(--k)*8mm) rgba(0,0,0,.45),0 calc(var(--k)*1.1mm) 0 #7f5830,0 calc(var(--k)*3mm) calc(var(--k)*4mm) rgba(0,0,0,.18)}
+.theme-chalk .cells{font-size:calc(100cqw / var(--n) * .66);font-family:"Patrick Hand","Neucha","Caveat",sans-serif;color:#f4f2e8;text-shadow:0 0 .06em rgba(255,255,255,.55);letter-spacing:.01em}
+.theme-chalk .cells .in{color:#fff;font-weight:700}
+.theme-chalk .hl{stroke-width:.075}
+.theme-chalk .hl.c0{fill:#ffd16633;stroke:#ffd166}
+.theme-chalk.kind-key .wl li.c0::before{background:#ffd166;border-color:#ffd166}
+.theme-chalk .hl.c1{fill:#ff8fab33;stroke:#ff8fab}
+.theme-chalk.kind-key .wl li.c1::before{background:#ff8fab;border-color:#ff8fab}
+.theme-chalk .hl.c2{fill:#7bdff233;stroke:#7bdff2}
+.theme-chalk.kind-key .wl li.c2::before{background:#7bdff2;border-color:#7bdff2}
+.theme-chalk .hl.c3{fill:#9be56433;stroke:#9be564}
+.theme-chalk.kind-key .wl li.c3::before{background:#9be564;border-color:#9be564}
+.theme-chalk .hl.c4{fill:#ffa55233;stroke:#ffa552}
+.theme-chalk.kind-key .wl li.c4::before{background:#ffa552;border-color:#ffa552}
+.theme-chalk .hl.c5{fill:#c9a7ff33;stroke:#c9a7ff}
+.theme-chalk.kind-key .wl li.c5::before{background:#c9a7ff;border-color:#c9a7ff}
+.theme-chalk .cells .m{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.theme-chalk .list{margin-top:calc(var(--k)*5mm)}
+.theme-chalk .lh,.theme-chalk .mh{font-family:"Caveat","Neucha",cursive;font-weight:700;font-size:2em;line-height:1.1;color:#25443b;padding-bottom:calc(var(--k)*.8mm);border-bottom:calc(var(--k)*.45mm) dashed #25443b;margin-bottom:calc(var(--k)*1.8mm)}
+.theme-chalk .wl{font-size:calc(1.5em*var(--ls,1));line-height:1.42}
+.theme-chalk .wl li{position:relative;padding-inline-start:1.35em;text-transform:uppercase;letter-spacing:.04em}
+.theme-chalk .wl li::before{content:"";position:absolute;inset-inline-start:0;top:.3em;width:.82em;height:.82em;border:calc(var(--k)*.4mm) solid #25443b;border-radius:.2em;background:#fff}
+.theme-chalk .msg{margin-top:calc(var(--k)*4mm)}
+.theme-chalk .blanks{column-gap:calc(var(--k)*5mm);--bg:calc(var(--k)*1mm);font-family:"Caveat","Neucha",cursive;font-weight:700;font-size:1.7em;color:#25443b;line-height:1}
+.theme-chalk .blanks span{width:1.1em;height:1.5em;border-bottom:calc(var(--k)*.5mm) solid #25443b}
+.theme-chalk .hint{margin-top:calc(var(--k)*1.4mm);font-size:1.15em;line-height:1.25;color:#4d6a60}
+.theme-chalk .foot{margin-top:calc(var(--k)*4mm);padding-top:calc(var(--k)*2mm);border-top:calc(var(--k)*.35mm) solid #d5dad6;text-align:center;font-size:1.2em;color:#4d6a60}
+
+
+</style>
+</head>
+<body>
+<section class="sheet theme-chalk kind-puzzle" data-n="12" aria-label="Τα γράμματα του αλφαβήτου" style="--w:210mm;--h:297mm;--k:1.0000;--n:12;--c:3">
+<header class="head"><p class="subtitle" dir="auto">Ονόματα γραμμάτων</p><h1 class="title" dir="auto">Τα γράμματα του αλφαβήτου</h1><p class="how" dir="auto">Βρες όλες τις λέξεις της λίστας. Κρύβονται οριζόντια, κάθετα και διαγώνια.</p></header>
+<div class="zone"><div class="board"><div class="plane"><div class="cells" role="img" aria-label="Τα γράμματα του αλφαβήτου: 12 by 12 letter grid"><span>Μ</span><span>Π</span><span>Ρ</span><span>Λ</span><span>Α</span><span>Β</span><span>Γ</span><span>Ω</span><span>Μ</span><span>Ε</span><span>Γ</span><span>Α</span><span>Ο</span><span>Υ</span><span>Υ</span><span>Α</span><span>Α</span><span>Π</span><span>Β</span><span>Α</span><span>Λ</span><span>Α</span><span>Γ</span><span>Η</span><span>Γ</span><span>Ψ</span><span>Δ</span><span>Τ</span><span>Λ</span><span>Μ</span><span>Α</span><span>Μ</span><span>Μ</span><span>Λ</span><span>Η</span><span>Π</span><span>Γ</span><span>Β</span><span>Ω</span><span>Ε</span><span>Σ</span><span>Τ</span><span>Δ</span><span>Γ</span><span>Ι</span><span>Μ</span><span>Μ</span><span>Α</span><span>Δ</span><span>Η</span><span>Θ</span><span>Ν</span><span>Λ</span><span>Ι</span><span>Α</span><span>Α</span><span>Ω</span><span>Μ</span><span>Α</span><span>Τ</span><span>Κ</span><span>Τ</span><span>Ν</span><span>Η</span><span>Μ</span><span>Τ</span><span>Γ</span><span>Λ</span><span>Τ</span><span>Ξ</span><span>Α</span><span>Λ</span><span>Ε</span><span>Α</span><span>Τ</span><span>Ζ</span><span>Τ</span><span>Α</span><span>Α</span><span>Μ</span><span>Α</span><span>Μ</span><span>Γ</span><span>Ρ</span><span>Ψ</span><span>Θ</span><span>Π</span><span>Α</span><span>Η</span><span>Α</span><span>Α</span><span>Μ</span><span>Α</span><span>Ι</span><span>Α</span><span>Τ</span><span>Ι</span><span>Ζ</span><span>Ε</span><span>Π</span><span>Υ</span><span>Τ</span><span>Ε</span><span>Φ</span><span>Α</span><span>Μ</span><span>Τ</span><span>Μ</span><span>Λ</span><span>Α</span><span>Π</span><span>Α</span><span>Α</span><span>Α</span><span>Α</span><span>Μ</span><span>Λ</span><span>Δ</span><span>Μ</span><span>Ε</span><span>Ο</span><span>Α</span><span>Ε</span><span>Ζ</span><span>Σ</span><span>Ι</span><span>Δ</span><span>Μ</span><span>Φ</span><span>Α</span><span>Τ</span><span>Α</span><span>Ν</span><span>Χ</span><span>Ξ</span><span>Χ</span><span>Φ</span><span>Υ</span><span>Α</span><span>Μ</span><span>Α</span><span>Φ</span><span>Ψ</span><span>Ο</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">Βρες αυτές τις λέξεις</h2><ul class="wl" style="--cols:3"><li dir="auto"><span class="w">άλφα</span></li><li dir="auto"><span class="w">βήτα</span></li><li dir="auto"><span class="w">γάμμα</span></li><li dir="auto"><span class="w">δέλτα</span></li><li dir="auto"><span class="w">έψιλον</span></li><li dir="auto"><span class="w">ζήτα</span></li><li dir="auto"><span class="w">θήτα</span></li><li dir="auto"><span class="w">ιώτα</span></li><li dir="auto"><span class="w">κάππα</span></li><li dir="auto"><span class="w">λάμδα</span></li><li dir="auto"><span class="w">σίγμα</span></li><li dir="auto"><span class="w">ωμέγα</span></li><li dir="auto"><span class="w">ταυ</span></li><li dir="auto"><span class="w">φι</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">Κρυφό μήνυμα</h2><ol class="blanks" aria-label="Κρυφό μήνυμα"><li><span></span><span></span><span></span><span></span><span></span><span></span></li></ol><p class="hint" dir="auto">Σημάδεψε κάθε λέξη. Μετά διάβασε τα πρώτα 6 γράμματα που περίσσεψαν, με τη σειρά.</p></section>
+
+</section>
+<section class="sheet theme-chalk kind-key" data-n="12" aria-label="Λύσεις" style="--w:210mm;--h:297mm;--k:1.0000;--n:12;--c:3">
+<header class="head"><p class="subtitle" dir="auto">Ονόματα γραμμάτων</p><h1 class="title" dir="auto">Τα γράμματα του αλφαβήτου</h1><p class="stamp" dir="auto">Λύσεις</p></header>
+<div class="zone"><div class="board"><div class="plane"><svg class="marks" viewBox="0 0 12 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="hl c0" x="-0.46" y="-0.42" width="3.92" height="0.84" rx="0.42" transform="translate(8.5 8.5) rotate(90)"/><rect class="hl c1" x="-0.46" y="-0.42" width="3.92" height="0.84" rx="0.42" transform="translate(1.5 3.5) rotate(90)"/><rect class="hl c2" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(6.5 0.5) rotate(45)"/><rect class="hl c3" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(2.5 2.5) rotate(45)"/><rect class="hl c4" x="-0.46" y="-0.42" width="5.92" height="0.84" rx="0.42" transform="translate(0.5 6.5) rotate(90)"/><rect class="hl c5" x="-0.46" y="-0.42" width="5.163" height="0.84" rx="0.42" transform="translate(3.5 6.5) rotate(45)"/><rect class="hl c0" x="-0.46" y="-0.42" width="5.163" height="0.84" rx="0.42" transform="translate(2.5 4.5) rotate(45)"/><rect class="hl c1" x="-0.46" y="-0.42" width="3.92" height="0.84" rx="0.42" transform="translate(8.5 3.5) rotate(90)"/><rect class="hl c2" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(0.5 5.5) rotate(45)"/><rect class="hl c3" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(3.5 0.5) rotate(45)"/><rect class="hl c4" x="-0.46" y="-0.42" width="6.577" height="0.84" rx="0.42" transform="translate(4.5 3.5) rotate(45)"/><rect class="hl c5" x="-0.46" y="-0.42" width="4.92" height="0.84" rx="0.42" transform="translate(7.5 0.5) rotate(0)"/><rect class="hl c0" x="-0.46" y="-0.42" width="3.748" height="0.84" rx="0.42" transform="translate(2.5 6.5) rotate(45)"/><rect class="hl c1" x="-0.46" y="-0.42" width="2.334" height="0.84" rx="0.42" transform="translate(4.5 11.5) rotate(-45)"/></svg><div class="cells" role="img" aria-label="Τα γράμματα του αλφαβήτου: 12 by 12 letter grid"><span class="m">Μ</span><span class="m">Π</span><span class="m">Ρ</span><span class="in c3">Λ</span><span class="m">Α</span><span class="m">Β</span><span class="in c2">Γ</span><span class="in c5">Ω</span><span class="in c5">Μ</span><span class="in c5">Ε</span><span class="in c5">Γ</span><span class="in c5">Α</span><span class="m">Ο</span><span>Υ</span><span>Υ</span><span>Α</span><span class="in c3">Α</span><span>Π</span><span>Β</span><span class="in c2">Α</span><span>Λ</span><span>Α</span><span>Γ</span><span>Η</span><span>Γ</span><span>Ψ</span><span class="in c3">Δ</span><span>Τ</span><span>Λ</span><span class="in c3">Μ</span><span>Α</span><span>Μ</span><span class="in c2">Μ</span><span>Λ</span><span>Η</span><span>Π</span><span>Γ</span><span class="in c1">Β</span><span>Ω</span><span class="in c3">Ε</span><span class="in c4">Σ</span><span>Τ</span><span class="in c3">Δ</span><span>Γ</span><span class="in c1">Ι</span><span class="in c2">Μ</span><span>Μ</span><span>Α</span><span>Δ</span><span class="in c1">Η</span><span class="in c0">Θ</span><span>Ν</span><span class="in c3">Λ</span><span class="in c4">Ι</span><span>Α</span><span class="in c3">Α</span><span class="in c1">Ω</span><span>Μ</span><span class="in c2">Α</span><span>Τ</span><span class="in c2">Κ</span><span class="in c1">Τ</span><span>Ν</span><span class="in c0">Η</span><span>Μ</span><span class="in c3">Τ</span><span class="in c4">Γ</span><span>Λ</span><span class="in c1">Τ</span><span>Ξ</span><span>Α</span><span>Λ</span><span class="in c4">Ε</span><span class="in c1">Α</span><span class="in c0">Τ</span><span class="in c5">Ζ</span><span class="in c0">Τ</span><span>Α</span><span class="in c3">Α</span><span class="in c4">Μ</span><span class="in c1">Α</span><span>Μ</span><span>Γ</span><span>Ρ</span><span class="in c4">Ψ</span><span>Θ</span><span class="in c2">Π</span><span class="in c0">Α</span><span class="in c5">Η</span><span class="in c0">Α</span><span>Α</span><span>Μ</span><span class="in c4">Α</span><span>Ι</span><span>Α</span><span>Τ</span><span class="in c4">Ι</span><span>Ζ</span><span>Ε</span><span class="in c2">Π</span><span class="in c0">Υ</span><span class="in c5">Τ</span><span>Ε</span><span>Φ</span><span class="in c0">Α</span><span>Μ</span><span>Τ</span><span>Μ</span><span class="in c4">Λ</span><span>Α</span><span>Π</span><span>Α</span><span class="in c2">Α</span><span>Α</span><span class="in c5">Α</span><span>Μ</span><span class="in c0">Λ</span><span>Δ</span><span>Μ</span><span>Ε</span><span class="in c4">Ο</span><span>Α</span><span>Ε</span><span>Ζ</span><span>Σ</span><span class="in c1">Ι</span><span>Δ</span><span>Μ</span><span class="in c0">Φ</span><span>Α</span><span>Τ</span><span>Α</span><span class="in c4">Ν</span><span>Χ</span><span>Ξ</span><span>Χ</span><span class="in c1">Φ</span><span>Υ</span><span>Α</span><span>Μ</span><span class="in c0">Α</span><span>Φ</span><span>Ψ</span><span>Ο</span></div></div></div></div>
+<section class="list"><h2 class="lh" dir="auto">Βρες αυτές τις λέξεις</h2><ul class="wl" style="--cols:3"><li class="c0" dir="auto"><span class="w">άλφα</span></li><li class="c1" dir="auto"><span class="w">βήτα</span></li><li class="c2" dir="auto"><span class="w">γάμμα</span></li><li class="c3" dir="auto"><span class="w">δέλτα</span></li><li class="c4" dir="auto"><span class="w">έψιλον</span></li><li class="c5" dir="auto"><span class="w">ζήτα</span></li><li class="c0" dir="auto"><span class="w">θήτα</span></li><li class="c1" dir="auto"><span class="w">ιώτα</span></li><li class="c2" dir="auto"><span class="w">κάππα</span></li><li class="c3" dir="auto"><span class="w">λάμδα</span></li><li class="c4" dir="auto"><span class="w">σίγμα</span></li><li class="c5" dir="auto"><span class="w">ωμέγα</span></li><li class="c0" dir="auto"><span class="w">ταυ</span></li><li class="c1" dir="auto"><span class="w">φι</span></li></ul></section>
+<section class="msg"><h2 class="mh" dir="auto">Κρυφό μήνυμα</h2><ol class="blanks" aria-label="Κρυφό μήνυμα"><li><span>Μ</span><span>Π</span><span>Ρ</span><span>Α</span><span>Β</span><span>Ο</span></li></ol></section>
+
+</section>
+<script>(function(){var MIN=4.5;function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var ls=1;s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

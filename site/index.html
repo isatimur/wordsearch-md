@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordsearch MD · Turn a word list into a printable word search puzzle, with an answer key.</title>
+<meta name="description" content="Turn a word list into a printable word search puzzle, with an answer key. Five themes, any alphabet, A4 and US Letter. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/wordsearch-md/">
+<meta name="theme-color" content="#fbfbf7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wordsearch MD">
+<meta property="og:description" content="Turn a word list into a printable word search puzzle, with an answer key.">
+<meta property="og:url" content="https://isatimur.github.io/wordsearch-md/">
+<meta property="og:image" content="https://isatimur.github.io/wordsearch-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Wordsearch MD: Turn a word list into a printable word search puzzle, with an answer key. Three printed puzzle pages fan out beside the title.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="wordsearch-md home"><img src="favicon.svg" width="32" height="32" alt="">wordsearch-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/wordsearch-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Turn a word list into a printable <mark>word search puzzle</mark>, with an <mark class="pink">answer key</mark>.</h1>
+        <p class="lede">Give your coding agent the words. It builds a grid where every word fits, fills the gaps with letters from your alphabet, and prints two pages: the puzzle and its key.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="#examples">See the examples</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/wordsearch-md render puzzle.yaml --out puzzle.html</code></p>
+      </div>
+      <div class="fan">
+        <a class="f1" href="examples/baby-shower-soiree.html"><img src="shots/soiree.jpg" width="1111" height="1572" alt="A word search in the soiree theme: an italic serif title, a gold double frame and a grid of quiet serif letters"></a>
+        <a class="f2" href="examples/garden-club-gazette.html"><img src="shots/gazette-key.jpg" width="1111" height="1572" alt="The answer key in the gazette theme: a newspaper page with grey bars circling every hidden word"></a>
+        <a class="f3" href="examples/spanish-class-pop.html"><img src="shots/pop.jpg" width="1111" height="1572" alt="A word search in the pop theme: a yellow page, a sticker title and a grid of multicoloured letters"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="chips">
+    <div class="wrap">
+      <ul>
+        <li>Every word placed</li>
+        <li>An answer key page</li>
+        <li>Any alphabet</li>
+        <li>Repeatable with a seed</li>
+        <li>A4 and US Letter</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="how" class="block" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">Three steps from <mark class="mint">words</mark> to paper</h2>
+        <p>Ask your agent, or write the file yourself. Both give the same page.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>List your words</h3>
+          <p>A short YAML or JSON file. Say how big, which way words run, and what message to hide.</p>
+          <pre><code>title: The Hollyhock Garden Club Puzzle
+words: [tulip, daffodil, compost,
+  trowel, seedling, mulch]
+directions: [across, down, diagonal,
+  backwards]
+message: See you in May
+seed: 7</code></pre>
+        </li>
+        <li class="step">
+          <h3>Pick a look</h3>
+          <p>The skill shows your puzzle in every theme, side by side. You choose one.</p>
+          <div class="minis">
+            <img src="shots/chalk.jpg" width="1111" height="1572" loading="lazy" alt="Chalk theme thumbnail">
+            <img src="shots/gazette.jpg" width="1111" height="1572" loading="lazy" alt="Gazette theme thumbnail">
+            <img src="shots/pop.jpg" width="1111" height="1572" loading="lazy" alt="Pop theme thumbnail">
+            <img src="shots/soiree.jpg" width="1111" height="1572" loading="lazy" alt="Soiree theme thumbnail">
+            <img src="shots/terminal.jpg" width="1111" height="1572" loading="lazy" alt="Terminal theme thumbnail">
+          </div>
+        </li>
+        <li class="step">
+          <h3>Print two pages</h3>
+          <p>Page one is for the players. Page two has every word circled and the message filled in.</p>
+          <div class="duo">
+            <figure><img src="shots/chalk.jpg" width="1111" height="1572" loading="lazy" alt="The chalk puzzle page, with the letters and an empty message line"><figcaption>Puzzle</figcaption></figure>
+            <figure><img src="shots/chalk-key.jpg" width="1111" height="1572" loading="lazy" alt="The chalk answer key page, with every word circled in chalk colours"><figcaption>Answer key</figcaption></figure>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="block band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="themes-title">Five themes, five <mark>personalities</mark></h2>
+        <p>Each one has its own type, layout and colour. Every image here is real output from the engine. Open one to see both pages.</p>
+      </div>
+      <ul class="themes">
+        <li>
+          <figure>
+            <a class="pair" href="examples/school-vocab-chalk.html" aria-label="Open the chalk example">
+              <img class="p1" src="shots/chalk.jpg" width="1111" height="1572" loading="lazy" alt="Chalk theme: a green slate title board and puzzle board in wooden frames, chalk-white letters">
+              <img class="p2" src="shots/chalk-key.jpg" width="1111" height="1572" loading="lazy" alt="Chalk theme answer key, with chalk-coloured circles around the words">
+            </a>
+            <figcaption><b>chalk</b> A school handout. Slate boards in wooden frames, chalk letters, a handwritten list with tick boxes.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="pair" href="examples/garden-club-gazette.html" aria-label="Open the gazette example">
+              <img class="p1" src="shots/gazette.jpg" width="1111" height="1572" loading="lazy" alt="Gazette theme: a newspaper puzzle page with a heavy Didone headline and a hairline grid">
+              <img class="p2" src="shots/gazette-key.jpg" width="1111" height="1572" loading="lazy" alt="Gazette theme answer key, with grey bars around the words and the message in red">
+            </a>
+            <figcaption><b>gazette</b> A newspaper puzzle page. Heavy rules, a Didone headline, a hairline grid, small caps.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="pair" href="examples/spanish-class-pop.html" aria-label="Open the pop example">
+              <img class="p1" src="shots/pop.jpg" width="1111" height="1572" loading="lazy" alt="Pop theme: a sunny yellow page, a sticker title, a white board with multicoloured letters and pill-shaped words">
+              <img class="p2" src="shots/pop-key.jpg" width="1111" height="1572" loading="lazy" alt="Pop theme answer key, with bright bars around the words">
+            </a>
+            <figcaption><b>pop</b> Bold and bright, for kids. A sticker title, chunky tiles, coloured letters, pill-shaped words.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="pair" href="examples/baby-shower-soiree.html" aria-label="Open the soiree example">
+              <img class="p1" src="shots/soiree.jpg" width="1111" height="1572" loading="lazy" alt="Soiree theme: fine stationery with an italic Garamond title and a double gold frame">
+              <img class="p2" src="shots/soiree-key.jpg" width="1111" height="1572" loading="lazy" alt="Soiree theme answer key, with soft pastel bars around the words">
+            </a>
+            <figcaption><b>soiree</b> Fine stationery for a shower or a garden party. Italic Garamond, a double gold frame.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="pair" href="examples/greek-letters-terminal.html" aria-label="Open the terminal example">
+              <img class="p1" src="shots/terminal.jpg" width="1111" height="1572" loading="lazy" alt="Terminal theme: a dark page with phosphor-green monospace letters and a checklist of words">
+              <img class="p2" src="shots/terminal-key.jpg" width="1111" height="1572" loading="lazy" alt="Terminal theme answer key, with inverse-video bars in several colours">
+            </a>
+            <figcaption><b>terminal</b> A retro screen. Phosphor monospace, a bracketed board, a checklist. Uses a lot of ink.</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="examples" class="block" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="examples-title">Seven <mark class="pink">examples</mark>, made up</h2>
+        <p>Every school, club and family here is invented. Open a page to see the puzzle and its key.</p>
+      </div>
+      <ul class="examples">
+        <li class="ex"><span class="tag">Chalk · English, A4</span><h3>Space Words</h3><p>A Year 4 vocabulary list with a hidden message: “Well done astronauts”.</p><a class="go" href="examples/school-vocab-chalk.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Soiree · US Letter</span><h3>Little Poppy Is Coming</h3><p>A baby shower game. Twelve words, and a welcome hidden in the grid.</p><a class="go" href="examples/baby-shower-soiree.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Gazette · backwards words</span><h3>The Hollyhock Garden Club Puzzle</h3><p>A newsletter puzzle where words run in all eight directions.</p><a class="go" href="examples/garden-club-gazette.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Pop · Spanish with ñ</span><h3>La casa</h3><p>Spanish vocabulary. The ñ stays in the grid; other accents are dropped.</p><a class="go" href="examples/spanish-class-pop.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Terminal · Greek</span><h3>Τα γράμματα του αλφαβήτου</h3><p>The names of the Greek letters. Fill letters are Greek too.</p><a class="go" href="examples/greek-letters-terminal.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Chalk · Cyrillic</span><h3>Времена года</h3><p>Russian seasons, with Cyrillic words and Cyrillic fill letters.</p><a class="go" href="examples/seasons-cyrillic-chalk.html">Open puzzle and key</a></li>
+        <li class="ex"><span class="tag">Soiree · Arabic, right to left</span><h3>سوق الفاكهة</h3><p>Words run from the right, and so does the page.</p><a class="go" href="examples/arabic-fruit-soiree.html">Open puzzle and key</a></li>
+      </ul>
+      <p class="note">Every example opens in every theme: change the theme name at the end of the address.</p>
+    </div>
+  </section>
+
+  <section id="install" class="block band" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="install-title">Install it <mark>your way</mark></h2>
+        <p>Node 20 or newer. Nothing else to install.</p>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/wordsearch-md
+/plugin install wordsearch-md@wordsearch-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/wordsearch-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/wordsearch-md render puzzle.yaml --out puzzle.html</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./"><img src="favicon.svg" width="32" height="32" alt="">wordsearch-md</a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/wordsearch-md">Source on GitHub</a>.</p>
+    <p class="foot-links">More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a> <a href="https://github.com/isatimur/menu-md">menu-md</a> <a href="https://github.com/isatimur/invoice-md">invoice-md</a> <a href="https://github.com/isatimur/certificate-md">certificate-md</a></p>
+  </div>
+</footer>
+</body>
+</html>

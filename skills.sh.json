@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Wordsearch MD",
+      "description": "Turn a word list into a printable word search puzzle, with an answer key.",
+      "skills": ["wordsearch-md"]
+    }
+  ]
+}

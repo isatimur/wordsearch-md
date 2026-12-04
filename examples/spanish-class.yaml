@@ -1,0 +1,29 @@
+# A Spanish vocabulary puzzle. The ñ stays in the grid; other accents are dropped.
+title: La casa
+subtitle: Español · Nivel 2
+lang: es
+words:
+  - baño
+  - cocina
+  - dormitorio
+  - ventana
+  - puerta
+  - escalera
+  - tejado
+  - jardín
+  - cabaña
+  - salón
+  - terraza
+  - armario
+  - cama
+  - mesa
+instructions: Encuentra todas las palabras de la lista. Van de izquierda a derecha, de arriba abajo y en diagonal.
+labels:
+  words: Busca estas palabras
+  message: Mensaje secreto
+  hint: "Tacha cada palabra. Después lee las primeras {n} letras que sobran, en orden."
+  key: Soluciones
+message: Buen trabajo
+footer: "Nombre: ____________________"
+theme: pop
+paper: a4

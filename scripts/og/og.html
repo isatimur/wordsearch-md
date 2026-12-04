@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordsearch MD social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;family=DM+Mono:wght@500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative; color: #101a33; font-family: "DM Sans", system-ui, sans-serif;
+    background-color: #fbfbf7;
+    background-image: linear-gradient(to right, #dfe7f4 1px, transparent 1px), linear-gradient(to bottom, #dfe7f4 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .name { align-self: flex-start; font: 500 22px/1 "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; background: #101a33; color: #fbfbf7; padding: 12px 16px; border-radius: 999px; }
+  h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 100px; line-height: .98; letter-spacing: -.035em; }
+  h1 mark { color: inherit; background: linear-gradient(transparent 8%, #ffe14d 8%, #ffe14d 92%, transparent 92%); padding: 0 .1em; margin: 0 -.06em; border-radius: .2em; }
+  p { font-size: 33px; line-height: 1.28; color: #4a5573; max-width: 600px; }
+  p b { color: #101a33; font-weight: 700; background: linear-gradient(transparent 62%, #ff9cc8 62%); }
+  .sheet { position: absolute; width: 292px; background: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(16,26,51,.16), 0 26px 50px rgba(16,26,51,.26); }
+  .s1 { right: 330px; top: 108px; transform: rotate(-7deg); z-index: 1; }
+  .s2 { right: 52px; top: 40px; transform: rotate(6deg); z-index: 2; }
+  .s3 { right: 188px; top: 168px; transform: rotate(-1.5deg); z-index: 3; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #ffe14d; border-top: 3px solid #101a33; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">wordsearch-md</div>
+    <h1><mark>Wordsearch</mark> MD</h1>
+    <p>Turn a word list into a printable word search puzzle, with an <b>answer key</b>.</p>
+  </div>
+  <img class="sheet s1" src="../../site/shots/soiree.jpg" alt="">
+  <img class="sheet s2" src="../../site/shots/gazette-key.jpg" alt="">
+  <img class="sheet s3" src="../../site/shots/pop.jpg" alt="">
+  <div class="bar"></div>
+</body>
+</html>

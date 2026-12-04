@@ -1,0 +1,21 @@
+# A newsletter puzzle for a garden club. Fictional club.
+title: The Hollyhock Garden Club Puzzle
+subtitle: Spring newsletter
+words:
+  - tulip
+  - daffodil
+  - compost
+  - trowel
+  - seedling
+  - mulch
+  - pruning
+  - hosta
+  - lavender
+  - peony
+  - rosemary
+  - trellis
+directions: [across, down, diagonal, backwards]
+message: See you in May
+footer: Hollyhock Garden Club · we meet on the first Tuesday
+theme: gazette
+paper: a4
