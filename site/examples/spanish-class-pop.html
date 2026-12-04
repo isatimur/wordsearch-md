@@ -105,7 +105,14 @@ body{background:#dcdcd7;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;ju
 <section class="msg"><h2 class="mh" dir="auto">Mensaje secreto</h2><ol class="blanks" aria-label="Mensaje secreto"><li><span>B</span><span>U</span><span>E</span><span>N</span></li><li><span>T</span><span>R</span><span>A</span><span>B</span><span>A</span><span>J</span><span>O</span></li></ol></section>
 <footer class="foot" dir="auto">Nombre: ____________________</footer>
 </section>
-<script>(function(){var MIN=4.5;function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var ls=1;s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+<script>(function(){var MIN=4.5;function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var wl=s.querySelector('.wl');var head=s.querySelector('.head');var ls=1;var hz=1;if(!wl.hasAttribute('data-cols'))wl.setAttribute('data-cols',wl.style.getPropertyValue('--cols'));var cols0=Number(wl.getAttribute('data-cols'));wl.style.setProperty('--cols',String(cols0));head.style.zoom='1';s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}
+function spread(){var best=cols0,bm=mm();wl.style.setProperty('--cols',String(cols0));bm=mm();for(var c=cols0+1;c<=cols0+3;c++){wl.style.setProperty('--cols',String(c));var m=mm();wl.style.overflowWrap='normal';var whole=true;wl.querySelectorAll('li').forEach(function(li){var cs=getComputedStyle(li);var room=li.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);var w=li.firstChild;if(w&&w.getBoundingClientRect().width>room+0.5)whole=false;});wl.style.overflowWrap='';if(m>bm&&whole){bm=m;best=c;}}wl.style.setProperty('--cols',String(best));}
+function fpt(){return parseFloat(getComputedStyle(wl).fontSize)*0.75}
+if(mm()<MIN)spread();
+while(mm()<MIN&&ls>0.5&&fpt()*(ls-0.05)/ls>=7.5){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}
+if(mm()<MIN)spread();
+while(mm()<MIN&&hz>0.7){hz=Math.round((hz-0.05)*100)/100;head.style.zoom=String(hz);}
+s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
 </body>
 </html>

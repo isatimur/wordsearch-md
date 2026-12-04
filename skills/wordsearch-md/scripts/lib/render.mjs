@@ -40,9 +40,17 @@ body{background:#dcdcd7;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;ju
   .sheet:last-of-type{break-after:auto;page-break-after:auto}
 }`;
 
-// After layout, read the real cell size. Shrink the word list a little when the cells are too small,
-// and flag any sheet whose content spills out. Runs again after web fonts load and before printing.
-const FIT_SCRIPT = `(function(){var MIN=${MIN_CELL_MM};function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var ls=1;s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+// After layout, read the real cell size. When the cells are too small, shrink the word list, then
+// spread it over more columns, then shrink the heading block (down to 70%). Flag any sheet whose
+// content spills out. Runs again after web fonts load and before printing.
+const FIT_SCRIPT = `(function(){var MIN=${MIN_CELL_MM};function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var cells=s.querySelector('.cells');var n=Number(s.getAttribute('data-n'));var wl=s.querySelector('.wl');var head=s.querySelector('.head');var ls=1;var hz=1;if(!wl.hasAttribute('data-cols'))wl.setAttribute('data-cols',wl.style.getPropertyValue('--cols'));var cols0=Number(wl.getAttribute('data-cols'));wl.style.setProperty('--cols',String(cols0));head.style.zoom='1';s.style.setProperty('--ls','1');function mm(){return cells.offsetWidth/n*25.4/96}while(mm()<MIN&&ls>0.7){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}
+function spread(){var best=cols0,bm=mm();wl.style.setProperty('--cols',String(cols0));bm=mm();for(var c=cols0+1;c<=cols0+3;c++){wl.style.setProperty('--cols',String(c));var m=mm();wl.style.overflowWrap='normal';var whole=true;wl.querySelectorAll('li').forEach(function(li){var cs=getComputedStyle(li);var room=li.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);var w=li.firstChild;if(w&&w.getBoundingClientRect().width>room+0.5)whole=false;});wl.style.overflowWrap='';if(m>bm&&whole){bm=m;best=c;}}wl.style.setProperty('--cols',String(best));}
+function fpt(){return parseFloat(getComputedStyle(wl).fontSize)*0.75}
+if(mm()<MIN)spread();
+while(mm()<MIN&&ls>0.5&&fpt()*(ls-0.05)/ls>=7.5){ls=Math.round((ls-0.05)*100)/100;s.style.setProperty('--ls',String(ls));}
+if(mm()<MIN)spread();
+while(mm()<MIN&&hz>0.7){hz=Math.round((hz-0.05)*100)/100;head.style.zoom=String(hz);}
+s.setAttribute('data-cell',mm().toFixed(2));s.setAttribute('data-ls',String(ls));if(mm()<MIN||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();`;
 
 function pickTheme(id) {
