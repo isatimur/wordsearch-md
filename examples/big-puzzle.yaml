@@ -1,0 +1,44 @@
+# The largest case: 36 words on a 26 by 26 grid. print-check keeps it on two pages in every theme and paper.
+title: Big Garden Hunt
+subtitle: Family Edition
+words:
+  - acorn
+  - bamboo
+  - blossom
+  - bramble
+  - cabbage
+  - clover
+  - compost
+  - cucumber
+  - daffodil
+  - fennel
+  - foxglove
+  - geranium
+  - harvest
+  - hedgerow
+  - honeysuckle
+  - iris
+  - jasmine
+  - lavender
+  - marigold
+  - meadow
+  - nettle
+  - orchard
+  - parsley
+  - pumpkin
+  - radish
+  - rosemary
+  - scarecrow
+  - seedling
+  - sunflower
+  - thistle
+  - tulip
+  - trellis
+  - violet
+  - watering
+  - willow
+  - yarrow
+size: 26
+message: Happy gardening
+theme: pop
+paper: letter

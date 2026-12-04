@@ -26,7 +26,9 @@ body {
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
   background-size: var(--cell) var(--cell);
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
 }
+main { flex: 1 0 auto; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
 a:hover { text-decoration-thickness: 3px; }
@@ -51,7 +53,7 @@ mark.mint { background: linear-gradient(transparent 6%, var(--mint) 6%, var(--mi
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 800 20px/1 var(--display); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .wordmark img { width: 32px; height: 32px; border-radius: 8px; }
 .nav { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.nav a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
 .nav a:hover { background: var(--yellow); }
 
 /* hero */
@@ -63,6 +65,9 @@ mark.mint { background: linear-gradient(transparent 6%, var(--mint) 6%, var(--mi
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn { display: inline-block; padding: 14px 24px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--yellow); transition: transform .12s, box-shadow .12s; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
+.btn { min-height: 48px; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--yellow); }
+.btn-quiet:active { box-shadow: 1px 1px 0 var(--line); }
 .btn-quiet { background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--line); }
 .btn-quiet:hover { box-shadow: 6px 6px 0 var(--line); }
 .one-liner { margin-top: 26px; max-width: 100%; }
@@ -119,10 +124,10 @@ section.block { padding: clamp(56px, 8vw, 104px) 0; }
 .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .ex { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: transform .12s, box-shadow .12s; }
 .ex:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-.ex .tag { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.ex .tag { font: 500 13px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .ex h3 { font-size: 22px; }
 .ex p { color: var(--muted); font-size: 15.5px; }
-.ex a.go { margin-top: auto; padding-top: 8px; font-weight: 700; }
+.ex a.go { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .note { margin-top: 22px; color: var(--muted); font-size: 15px; }
 
 /* install */
@@ -135,10 +140,12 @@ section.block { padding: clamp(56px, 8vw, 104px) 0; }
 .foot { border-top: 2.5px solid var(--ink); background: #fff; padding: 36px 0 44px; font-size: 15px; }
 .foot-row { display: grid; gap: 12px; }
 .foot .wordmark { font-size: 18px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 404 */
-.lost { padding: clamp(60px, 12vw, 140px) 0; }
+.lost { display: flex; align-items: center; padding: clamp(60px, 12vw, 140px) 0; }
+.lost .wrap { width: min(var(--wrap), 100% - 40px); }
 .lost h1 { font-size: clamp(40px, 7vw, 84px); margin-bottom: 18px; }
 
 @media (max-width: 1060px) {
